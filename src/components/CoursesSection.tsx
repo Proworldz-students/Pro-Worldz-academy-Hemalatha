@@ -1,0 +1,128 @@
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  Shield,
+  Globe,
+  Brain,
+  Bug,
+  Palette,
+  Monitor,
+  Briefcase,
+  Smartphone,
+  Code,
+  Rocket,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import CourseCard from "./CourseCard";
+
+const courses = [
+  {
+    title: "Cybersecurity",
+    description: "Master the art of protecting systems and networks from digital attacks.",
+    icon: Shield,
+  },
+  {
+    title: "Website Development",
+    description: "Build modern, responsive websites using the latest technologies.",
+    icon: Globe,
+  },
+  {
+    title: "Development with AI",
+    description: "Harness the power of artificial intelligence in your applications.",
+    icon: Brain,
+  },
+  {
+    title: "Bug Bounty",
+    description: "Learn to find vulnerabilities and earn rewards as an ethical hacker.",
+    icon: Bug,
+  },
+  {
+    title: "Canva Design",
+    description: "Create stunning graphics and visual content with professional tools.",
+    icon: Palette,
+  },
+  {
+    title: "Desktop Development",
+    description: "Build powerful desktop applications using Python and modern frameworks.",
+    icon: Monitor,
+  },
+  {
+    title: "Business & Development",
+    description: "Combine technical skills with business acumen for entrepreneurial success.",
+    icon: Briefcase,
+  },
+  {
+    title: "App Development",
+    description: "Create mobile applications for iOS and Android platforms.",
+    icon: Smartphone,
+  },
+  {
+    title: "Programming Languages",
+    description: "Master multiple programming languages from fundamentals to advanced.",
+    icon: Code,
+  },
+  {
+    title: "Entrepreneurship",
+    description: "Turn your ideas into successful startups with practical guidance.",
+    icon: Rocket,
+  },
+];
+
+const CoursesSection = () => {
+  return (
+    <section className="py-24 bg-secondary/30">
+      <div className="container mx-auto px-4 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+          <span className="text-primary font-medium text-sm uppercase tracking-wider">
+            Our Programs
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
+            Industry-Ready{" "}
+            <span className="text-gradient">Courses</span>
+          </h2>
+          <p className="text-muted-foreground text-lg">
+            Hands-on, practical learning designed to transform you into a skilled professional.
+            Every course is built for real-world impact.
+          </p>
+        </motion.div>
+
+        {/* Course Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          {courses.map((course, index) => (
+            <CourseCard
+              key={course.title}
+              title={course.title}
+              description={course.description}
+              icon={course.icon}
+              index={index}
+            />
+          ))}
+        </div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="text-center mt-12"
+        >
+          <Link to="/courses">
+            <Button variant="default" size="lg">
+              View All Courses
+            </Button>
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default CoursesSection;
